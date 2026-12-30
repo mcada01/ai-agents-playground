@@ -23,4 +23,6 @@ This was my first hands-on work with LLMs and agents.
 - Streaming shows the answer as it is generated, so the user doesn't wait for the whole text.
 - Model output is external input: I validate it with Zod before using it.
 - The model needs the current date and time zone to resolve "Thursday" or "tomorrow".
+- The current date is not enough: the model turned "Thursday" into a Friday. I now include a 7-day calendar in the system prompt, so it looks the date up instead of calculating it.
+- A valid format is not a correct value: the wrong date passed the Zod validation.
 - Limitation: if validation fails there is no retry, and ambiguous dates are not confirmed with the user.
