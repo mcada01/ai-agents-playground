@@ -203,7 +203,7 @@ async function ejecutarAgente(pregunta: string, emitir: Emitir, maxPasos = 8) {
 // ===========================================================================
 // Pestaña 3: RAG con pgvector (proyecto 03)
 // ===========================================================================
-const TOP_K = 4;
+const TOP_K = 6;
 
 async function listarDocumentos() {
   const { rows } = await pool.query(
@@ -236,7 +236,7 @@ async function preguntarDocumentos(pregunta: string) {
     .join("\n\n");
   const respuesta = await client.messages.create({
     model: MODEL,
-    max_tokens: 700,
+    max_tokens: 1500,
     system:
       "Responde en español usando SOLO el contexto dado. " +
       "Cita las fuentes como [1], [2]. Si la respuesta no está en el contexto, dilo claramente. " +

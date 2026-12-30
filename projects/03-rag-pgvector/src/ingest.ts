@@ -5,24 +5,34 @@ import { embed, aPgVector } from "./embeddings.js";
 const DOCS_DIR = new URL("../docs/", import.meta.url);
 const TAMANO_CHUNK = 600; // caracteres aproximados por fragmento
 
-/** Parte el texto por párrafos y los junta hasta ~TAMANO_CHUNK caracteres. */
+/**
+ * Parte el texto por párrafos y los junta hasta ~TAMANO_CHUNK caracteres.
+ * Cada fragmento empieza con el título de su sección, para no perder el contexto.
+ */
 function dividirEnChunks(texto: string): string[] {
   const parrafos = texto
-    .split(/\n\s*\n/)
+    .split(/\r?\n\s*\r?\n/)
     .map((p) => p.trim())
     .filter(Boolean);
 
   const chunks: string[] = [];
+  let titulo = "";
   let actual = "";
+  const cerrar = () => {
+    if (actual) chunks.push(titulo ? `${titulo}\n\n${actual}` : actual);
+    actual = "";
+  };
+
   for (const parrafo of parrafos) {
-    if (actual && actual.length + parrafo.length > TAMANO_CHUNK) {
-      chunks.push(actual);
-      actual = parrafo;
-    } else {
-      actual = actual ? `${actual}\n\n${parrafo}` : parrafo;
+    if (parrafo.startsWith("#")) {
+      cerrar();
+      titulo = parrafo.replace(/^#+\s*/, "");
+      continue;
     }
+    if (actual && actual.length + parrafo.length > TAMANO_CHUNK) cerrar();
+    actual = actual ? `${actual}\n\n${parrafo}` : parrafo;
   }
-  if (actual) chunks.push(actual);
+  cerrar();
   return chunks;
 }
 

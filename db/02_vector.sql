@@ -1,6 +1,6 @@
 -- Tablas para el proyecto 03 (RAG con pgvector).
 -- Requiere la extensión pgvector instalada en tu PostgreSQL.
--- 384 = dimensiones del modelo de embeddings local (all-MiniLM-L6-v2).
+-- 384 = dimensiones del modelo de embeddings local (paraphrase-multilingual-MiniLM-L12-v2).
 
 CREATE EXTENSION IF NOT EXISTS vector;
 

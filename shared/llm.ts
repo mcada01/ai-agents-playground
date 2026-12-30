@@ -12,13 +12,19 @@ export function getClient(): Anthropic {
   return new Anthropic();
 }
 
-/** Fecha y hora actual en Bogotá, útil para dársela al modelo en el system prompt. */
-export function ahoraEnBogota(): string {
+/**
+ * Fecha y hora actual en Bogotá más un calendario de los próximos 7 días,
+ * para que el modelo no tenga que calcular qué fecha es "el jueves" o "mañana".
+ */
+export function ahoraEnBogota(ahora: Date = new Date()): string {
   const tz = "America/Bogota";
-  const dia = new Date().toLocaleDateString("es-CO", {
-    weekday: "long",
-    timeZone: tz,
-  });
-  const fechaHora = new Date().toLocaleString("sv-SE", { timeZone: tz });
-  return `${dia} ${fechaHora} (zona ${tz})`;
+  const diaDeSemana = (f: Date) =>
+    f.toLocaleDateString("es-CO", { weekday: "long", timeZone: tz });
+  const fecha = (f: Date) => f.toLocaleDateString("sv-SE", { timeZone: tz });
+  const fechaHora = ahora.toLocaleString("sv-SE", { timeZone: tz });
+  const proximos = Array.from({ length: 7 }, (_, i) => {
+    const f = new Date(ahora.getTime() + (i + 1) * 86_400_000);
+    return `${diaDeSemana(f)} ${fecha(f)}`;
+  }).join(", ");
+  return `${diaDeSemana(ahora)} ${fechaHora} (zona ${tz}). Próximos días: ${proximos}`;
 }

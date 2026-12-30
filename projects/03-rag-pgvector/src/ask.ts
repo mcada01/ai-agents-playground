@@ -3,7 +3,7 @@ import { pool, closePool } from "../../../shared/db.js";
 import { embed, aPgVector } from "./embeddings.js";
 
 const client = getClient();
-const TOP_K = 4;
+const TOP_K = 6;
 
 async function main() {
   const pregunta =
@@ -33,7 +33,7 @@ async function main() {
 
   const respuesta = await client.messages.create({
     model: MODEL,
-    max_tokens: 700,
+    max_tokens: 1500,
     system:
       "Responde en español usando SOLO el contexto dado. " +
       "Cita las fuentes como [1], [2]. Si la respuesta no está en el contexto, dilo claramente.",
