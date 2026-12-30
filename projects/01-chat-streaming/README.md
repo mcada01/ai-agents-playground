@@ -1,20 +1,26 @@
-# 01 · Chat con streaming y salida estructurada
+# 01 · Streaming chat and structured output
 
-## Qué demuestra
-- Llamada básica a un LLM con `system prompt`.
-- **Streaming** de la respuesta token a token.
-- **Salida estructurada**: convertir texto libre ("dentista el jueves a las 3pm") en un objeto JSON validado con Zod.
-- Dar contexto temporal al modelo (fecha actual y zona horaria) para resolver "el jueves" o "mañana".
+## What it shows
+- A basic LLM call with a `system prompt`.
+- **Streaming** the answer token by token.
+- **Structured output**: turning free text ("dentist on Thursday at 3pm") into a JSON object validated with Zod.
+- Giving the model time context (current date and time zone) so it can resolve "Thursday" or "tomorrow".
 
-## Cómo correrlo
+Prompts and answers are in Spanish.
+
+## How to run it
 ```bash
 npm run p01
 npm run p01 -- "¿Qué es RAG?" "Reunión con Ana mañana a las 10 por 30 minutos"
 ```
 
-## Cómo funciona
-1. `demoStreaming` usa `client.messages.stream` y escribe cada fragmento en consola.
-2. `demoEstructurada` define un schema con Zod, lo pasa como herramienta y fuerza su uso con `tool_choice`. La respuesta se valida con `EventoSchema.parse` antes de usarla.
+## How it works
+1. `demoStreaming` uses `client.messages.stream` and writes each chunk to the console.
+2. `demoEstructurada` defines a schema with Zod, passes it as a tool and forces its use with `tool_choice`. The response is validated with `EventoSchema.parse` before being used.
 
-## Qué aprendí / limitaciones
-- _(Escribe aquí tus notas: por qué validar la salida, qué pasa si la fecha es ambigua, etc.)_
+## What I learned / limitations
+This was my first hands-on work with LLMs and agents.
+- Streaming shows the answer as it is generated, so the user doesn't wait for the whole text.
+- Model output is external input: I validate it with Zod before using it.
+- The model needs the current date and time zone to resolve "Thursday" or "tomorrow".
+- Limitation: if validation fails there is no retry, and ambiguous dates are not confirmed with the user.
