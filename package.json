@@ -1,0 +1,31 @@
+{
+  "name": "ai-agents-playground",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mini proyectos para practicar agentes de IA con Node.js, TypeScript y PostgreSQL",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "db:init": "tsx scripts/init-db.ts",
+    "p01": "tsx projects/01-chat-streaming/src/index.ts",
+    "p02": "tsx projects/02-agent-tools/src/index.ts",
+    "p03:ingest": "tsx projects/03-rag-pgvector/src/ingest.ts",
+    "p03:ask": "tsx projects/03-rag-pgvector/src/ask.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.10.0",
+    "@huggingface/transformers": "^4.3.2",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
