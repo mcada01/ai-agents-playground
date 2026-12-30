@@ -13,6 +13,7 @@
     "p02": "tsx projects/02-agent-tools/src/index.ts",
     "p03:ingest": "tsx projects/03-rag-pgvector/src/ingest.ts",
     "p03:ask": "tsx projects/03-rag-pgvector/src/ask.ts",
+    "web": "tsx web/server.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
