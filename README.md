@@ -2,6 +2,8 @@
 
 Small projects for practicing **AI agent** development with **Node.js, TypeScript and PostgreSQL**. Each folder in `projects/` is independent, small and focused on a single concept. No agent frameworks: the code is short and explicit, so you can follow every step. Project notes, code comments and the demo UI are in Spanish.
 
+https://github.com/user-attachments/assets/cb2472f4-25c1-49a3-83a2-f565b9062089
+
 ![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A520.6-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15%2B-4169E1?logo=postgresql&logoColor=white)
