@@ -1,153 +1,133 @@
 # AI Agents Playground
 
-Mini proyectos para practicar el desarrollo de **agentes de IA** con **Node.js, TypeScript y PostgreSQL**. Cada carpeta en `projects/` es independiente, pequeña y enfocada en un solo concepto. No usan frameworks de agentes: el código es corto y explícito para poder entender qué pasa en cada paso.
+Small projects for practicing **AI agent** development with **Node.js, TypeScript and PostgreSQL**. Each folder in `projects/` is independent, small and focused on a single concept. No agent frameworks: the code is short and explicit, so you can follow every step. Project notes, code comments and the demo UI are in Spanish.
 
 ![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A520.6-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15%2B-4169E1?logo=postgresql&logoColor=white)
 
-## Proyectos
+![Data agent showing its steps, the SQL it wrote and the answer](docs/screenshots/data-agent.png)
 
-| Proyecto                                        | Qué demuestra                                                   | Comando                                  |
-| ----------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------- |
-| [01-chat-streaming](projects/01-chat-streaming) | Respuestas en streaming y salida estructurada validada con Zod  | `npm run p01`                            |
-| [02-agent-tools](projects/02-agent-tools)       | Loop de agente con herramientas y consultas SQL de solo lectura | `npm run p02`                            |
-| [03-rag-pgvector](projects/03-rag-pgvector)     | RAG con embeddings locales y búsqueda vectorial con pgvector    | `npm run p03:ingest` y `npm run p03:ask` |
+## Projects
 
-### Ejemplos
+| Project | What it shows | Command |
+|---|---|---|
+| [01-chat-streaming](projects/01-chat-streaming) | Streaming responses and structured output validated with Zod | `npm run p01` |
+| [02-agent-tools](projects/02-agent-tools) | Agent loop with tools and read-only SQL queries | `npm run p02` |
+| [03-rag-pgvector](projects/03-rag-pgvector) | RAG with local embeddings and vector search with pgvector | `npm run p03:ingest` and `npm run p03:ask` |
+
+### Examples
 
 ```bash
-# 01: streaming + texto libre convertido en un objeto validado
+# 01: streaming + free text turned into a validated object
 npm run p01 -- "¿Qué es un embedding?" "Recuérdame llamar al banco mañana a las 8am, 15 minutos"
 
-# 02: el agente consulta la base de datos por su cuenta
+# 02: the agent queries the database on its own
 npm run p02 -- "¿Cuántas unidades se vendieron por categoría este mes?"
 
-# 03: indexa los documentos de projects/03-rag-pgvector/docs y pregunta sobre ellos
+# 03: index the documents in projects/03-rag-pgvector/docs and ask about them
 npm run p03:ingest
 npm run p03:ask -- "¿Qué es RAG?"
 ```
 
-## Demo web
+## Web demo
 
-Una página sencilla para mostrar los tres proyectos a personas no técnicas, sin usar la terminal. Cada pestaña incluye preguntas de ejemplo para no tener que escribir en una demo.
+A simple page to show the three projects to non-technical people, without a terminal. Each tab includes example questions.
 
 ```bash
-docker compose up -d   # o tu PostgreSQL local
+docker compose up -d   # or your local PostgreSQL
 npm run web
-# abre http://localhost:3000
+# open http://localhost:3000
 ```
 
-| Pestaña                         | Proyecto | Qué se ve                                                                                                                                                |
-| ------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Chat**                        | 01       | La respuesta aparece palabra por palabra. Además, una frase como "dentista el jueves a las 3pm" se convierte en una ficha de evento con datos validados. |
-| **Pregúntale a los datos**      | 02       | Los pasos del agente en vivo, la consulta SQL que escribe y una tabla con el resultado.                                                                  |
-| **Pregúntale a los documentos** | 03       | La respuesta con los fragmentos que consultó y su porcentaje de parecido. Si la respuesta no está en los documentos, lo dice.                            |
+| Tab | Project | What you see |
+|---|---|---|
+| **Chat** | 01 | The answer appears word by word. A sentence such as "dentista el jueves a las 3pm" becomes an event card with validated data. |
+| **Ask the data** | 02 | The agent's steps live, the SQL it writes and a table with the result. |
+| **Ask the documents** | 03 | The answer with the fragments it used and their similarity. If the answer is not in the documents, it says so. |
 
-Para la pestaña de documentos, ejecuta antes `npm run p03:ingest`.
+Run `npm run p03:ingest` before using the documents tab.
 
-El servidor está en [web/server.ts](web/server.ts) y la página en [web/public/index.html](web/public/index.html). No usa dependencias extra. Solo escucha en `127.0.0.1` (tu equipo) y limita las preguntas a 30 por hora y 300 caracteres cada una, para proteger tu saldo. Si la publicas en internet, protégela con contraseña: cualquiera que la abra gastaría tu API key.
+![Chat tab of the web demo](docs/screenshots/chat.png)
 
-## Requisitos
+The server is in [web/server.ts](web/server.ts) and the page in [web/public/index.html](web/public/index.html), with no extra dependencies. It only listens on `127.0.0.1` and limits questions to 30 per hour and 300 characters each, to protect your API credit. If you deploy it, add authentication: anyone who opens it would spend your API key.
 
-- **Node.js 20.6 o superior**
-- **PostgreSQL 15+** con la extensión [pgvector](https://github.com/pgvector/pgvector) (solo para el proyecto 03), **o Docker**
-- Una **API key de Anthropic**, desde la [consola de desarrolladores](https://console.anthropic.com). La API se paga por uso y es independiente de una suscripción a Claude.ai.
+## Requirements
 
-## Instalación
+- **Node.js 20.6 or later**
+- **PostgreSQL 15+** with [pgvector](https://github.com/pgvector/pgvector) (only for project 03), **or Docker**
+- An **Anthropic API key** from the [developer console](https://console.anthropic.com). The API is pay-per-use and separate from a Claude.ai subscription.
+
+## Setup
 
 ```bash
-# 1. Clonar e instalar dependencias
 git clone https://github.com/mcada01/ai-agents-playground.git
 cd ai-agents-playground
 npm install
-
-# 2. Variables de entorno
-cp .env.example .env        # en Windows: copy .env.example .env
-# edita .env: ANTHROPIC_API_KEY y DATABASE_URL
-
-# 3. Base de datos (elige una opción, ver abajo)
-
-# 4. Crear tablas y datos de ejemplo
-npm run db:init
-
-# 5. Probar
+cp .env.example .env        # Windows: copy .env.example .env
+# edit .env: ANTHROPIC_API_KEY and DATABASE_URL
+# start the database (see below)
+npm run db:init             # create tables and sample data
 npm run p01
 ```
 
-### Variables de entorno
+| Variable | Description |
+|---|---|
+| `ANTHROPIC_API_KEY` | Your Anthropic API key |
+| `ANTHROPIC_MODEL` | Model to use (default `claude-haiku-5-5`) |
+| `DATABASE_URL` | PostgreSQL connection string |
 
-| Variable            | Descripción                                                                      |
-| ------------------- | -------------------------------------------------------------------------------- |
-| `ANTHROPIC_API_KEY` | Tu clave de la API de Anthropic                                                  |
-| `ANTHROPIC_MODEL`   | Modelo a usar. Uno pequeño basta para practicar (por defecto `claude-haiku-5-5`) |
-| `DATABASE_URL`      | Cadena de conexión a PostgreSQL                                                  |
+`.env` is listed in `.gitignore`. Never commit it.
 
-El archivo `.env` está en `.gitignore`. No lo subas nunca al repositorio.
+### Database
 
-### Base de datos
+**Option A: Docker (recommended, includes pgvector)**
 
-**Opción A: Docker (recomendada, incluye pgvector)**
+`docker compose up -d` exposes PostgreSQL on port **5433**, to avoid clashing with a local install. `.env.example` already points to it. Stop it with `docker compose stop`; `docker compose down -v` deletes the data.
 
-```bash
-docker compose up -d
-```
-
-El contenedor expone PostgreSQL en el puerto **5433**, para no chocar con una instalación local en el 5432. Usa esta URL en el `.env`:
-
-```
-DATABASE_URL=postgres://postgres:postgres@localhost:5433/ai_playground
-```
-
-Para detenerlo conservando los datos: `docker compose stop`. Evita `docker compose down -v`, que borra el volumen.
-
-**Opción B: PostgreSQL local**
-
-Crea la base y apunta el `.env` a tu servidor:
+**Option B: local PostgreSQL**
 
 ```bash
 createdb ai_playground
 ```
 
 ```
-DATABASE_URL=postgres://postgres:TU_PASSWORD@localhost:5432/ai_playground
+DATABASE_URL=postgres://postgres:YOUR_PASSWORD@localhost:5432/ai_playground
 ```
 
-Si la contraseña tiene caracteres especiales (`@`, `#`, `/`, `:`), codifícalos en la URL (`@` → `%40`, `#` → `%23`).
+Encode special characters in the password (`@` as `%40`, `#` as `%23`). Projects 01 and 02 work without pgvector.
 
-Los proyectos 01 y 02 funcionan sin pgvector. Sin la extensión, `npm run db:init` crea los datos de ejemplo y avisa de que el proyecto 03 no estará disponible.
-
-## Cómo está organizado
+## Project structure
 
 ```
-projects/      mini proyectos, cada uno con su propio README
-web/           demo web con una pestaña por proyecto
-shared/        cliente del LLM, conexión a Postgres y configuración
-db/            SQL de datos de ejemplo y tablas de pgvector
-scripts/       utilidades (inicializar la base de datos)
+projects/      mini projects, each with its own README
+web/           web demo, one tab per project
+shared/        LLM client, Postgres connection and config
+db/            sample data and pgvector tables
+scripts/       utilities (database setup)
 ```
 
-## Ideas clave de cada proyecto
+## Key ideas
 
-- **01 · Streaming y salida estructurada.** Muestra la respuesta del modelo token a token. Para obtener datos fiables a partir de texto libre, obliga al modelo a "llamar" una herramienta cuyo esquema es el formato deseado y lo valida con Zod.
-- **02 · Agente con herramientas.** Un loop escrito a mano: el modelo elige una herramienta, el código la ejecuta, devuelve el resultado y repite hasta tener una respuesta. El SQL que genera el modelo corre en una transacción `READ ONLY` con `statement_timeout`, así que es la propia base de datos la que impide escrituras, y hay un límite de pasos para evitar bucles infinitos.
-- **03 · RAG con pgvector.** Divide documentos en fragmentos, genera embeddings **locales** (sin costo) con `@huggingface/transformers`, los guarda en PostgreSQL y recupera los más cercanos a la pregunta. El modelo responde citando las fuentes.
+- **01 · Streaming and structured output.** To get reliable data from free text, the model is forced to call a tool whose schema is the wanted format, and the result is validated with Zod.
+- **02 · Tool-using agent.** A hand-written loop: the model picks a tool, the code runs it, returns the result and repeats until there is an answer. Model-written SQL runs in a `READ ONLY` transaction with `statement_timeout`, so the database itself blocks writes, and a step limit prevents endless loops.
+- **03 · RAG with pgvector.** Documents are split into chunks, embedded **locally** (free) with `@huggingface/transformers`, stored in PostgreSQL and searched by similarity. The model answers citing its sources.
 
-## Desarrollo
+## Development
 
 ```bash
-npm run typecheck    # verifica los tipos con TypeScript
+npm run typecheck
 ```
 
-El repositorio incluye configuración para VS Code: acepta las extensiones recomendadas y, para depurar, abre un archivo de `projects/*/src/` y pulsa F5 ("Depurar archivo actual").
+VS Code settings are included: accept the recommended extensions and press F5 on a file in `projects/*/src/` to debug it.
 
-## Costos
+## Costs
 
-Los embeddings del proyecto 03 son locales y gratuitos. Las llamadas al modelo (proyectos 01, 02 y 03) se pagan por uso: con un modelo pequeño y mensajes cortos, el costo de practicar es bajo. Puedes seguir el gasto en la sección _Usage_ de la consola de Anthropic.
+Embeddings run locally at no cost. Model calls are paid per use; with a small model and short messages, practicing is cheap.
 
-## Próximos pasos
+## Roadmap
 
-- [ ] 04 · Evals: conjunto de casos que mide la calidad del agente y corre en CI
-- [ ] 05 · Servidor MCP propio
-- [ ] 06 · Skills y multiagente
-- [ ] 07 · Agente de agenda (Google Calendar + recordatorios)
+- [ ] 04 · Evals: test cases that measure agent quality and run in CI
+- [ ] 05 · Own MCP server
+- [ ] 06 · Skills and multi-agent
+- [ ] 07 · Scheduling agent (Google Calendar and reminders)
